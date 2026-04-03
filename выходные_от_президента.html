@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выходные от президента школьного совета</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1612;
+    --ink-light: #5a4f45;
+    --ink-faint: #9a8f85;
+    --page: #faf8f4;
+    --page-warm: #f5f0e8;
+    --border: #d4c9bc;
+    --border-light: #e8e0d4;
+    --accent: #7a5c3e;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: #e8e0d0;
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 3rem 1rem;
+  }
+
+  .book {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* ── TITLE PAGE ── */
+  .title-page {
+    background: var(--page);
+    padding: 5rem 4rem;
+    text-align: center;
+    position: relative;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), 4px 4px 0 rgba(0,0,0,0.04);
+    margin-bottom: 0.5rem;
+  }
+
+  .title-page::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 0.5px solid var(--border-light);
+    pointer-events: none;
+  }
+
+  .corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--border);
+    border-style: solid;
+    border-width: 0;
+  }
+  .corner.tl { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+  .corner.tr { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+  .corner.bl { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+  .corner.br { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .title-ornament {
+    font-size: 18px;
+    color: var(--ink-faint);
+    letter-spacing: 10px;
+    display: block;
+    margin-bottom: 2.5rem;
+  }
+
+  .title-main {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    letter-spacing: 0.3px;
+  }
+
+  .title-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+
+  .title-divider::before,
+  .title-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .title-divider-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  .title-sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .title-place {
+    margin-top: 3rem;
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+    line-height: 2;
+  }
+
+  /* ── PAGES ── */
+  .page {
+    background: var(--page);
+    padding: 3.5rem 4rem 4rem;
+    position: relative;
+    border: 1px solid var(--border);
+    border-top: none;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10), 4px 4px 0 rgba(0,0,0,0.03);
+  }
+
+  .page + .page {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 0.5px solid var(--border-light);
+    pointer-events: none;
+  }
+
+  .running-header {
+    font-size: 10.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 0.5px solid var(--border-light);
+    padding-bottom: 0.6rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .chapter-block {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+
+  .chapter-label {
+    font-size: 10.5px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 0.6rem;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .chapter-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0.8rem;
+  }
+
+  .chapter-ornament::before,
+  .chapter-ornament::after {
+    content: '';
+    display: block;
+    width: 35px;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .chapter-ornament-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink);
+    text-align: justify;
+    hyphens: auto;
+    margin-bottom: 0.8rem;
+  }
+
+  .p-indent {
+    text-indent: 1.8em;
+  }
+
+  .dropcap::first-letter {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 60px;
+    font-weight: 400;
+    float: left;
+    line-height: 0.75;
+    margin-right: 7px;
+    margin-top: 8px;
+    color: var(--ink);
+  }
+
+  .dialogue {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink);
+    text-align: left;
+    margin-bottom: 0.6rem;
+    padding-left: 0.05em;
+  }
+
+  .pullquote {
+    border-left: 1.5px solid var(--border);
+    padding: 0.4rem 0 0.4rem 1.4rem;
+    margin: 1.4rem 0.3rem 1.4rem 0.6rem;
+    font-style: italic;
+    color: var(--ink-light);
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+
+  .scene-break {
+    text-align: center;
+    color: var(--ink-faint);
+    margin: 1.8rem 0;
+    font-size: 13px;
+    letter-spacing: 8px;
+  }
+
+  .section-break {
+    text-align: center;
+    color: var(--ink-faint);
+    margin: 2.5rem 0;
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-style: italic;
+  }
+
+  .page-number {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    letter-spacing: 3px;
+    font-family: 'Playfair Display', serif;
+    white-space: nowrap;
+  }
+
+  .annotation {
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+    border-top: 0.5px solid var(--border-light);
+    margin-top: 1.5rem;
+    padding-top: 0.8rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* ── DECORATIVE SVG ── */
+  .illus {
+    width: 100%;
+    margin: 1.8rem 0 1.2rem;
+    display: block;
+  }
+
+  /* ── COLOPHON ── */
+  .colophon {
+    background: var(--page-warm);
+    padding: 3rem 4rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-top: none;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10), 4px 4px 0 rgba(0,0,0,0.03);
+    margin-top: 0.5rem;
+    position: relative;
+  }
+
+  .colophon-ornament {
+    font-size: 22px;
+    color: var(--ink-faint);
+    letter-spacing: 10px;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .colophon-text {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    font-style: italic;
+    line-height: 2.2;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page, .title-page, .colophon {
+      box-shadow: none;
+      border: 0.5px solid #ccc;
+      page-break-after: always;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .page, .title-page, .colophon { padding: 2.5rem 1.8rem 3rem; }
+    .title-main { font-size: 26px; }
+    .dropcap::first-letter { font-size: 46px; }
+    .p, .dialogue { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="book">
+
+  <!-- ══ TITLE PAGE ══ -->
+  <div class="title-page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+
+    <span class="title-ornament">✦ · · · ✦</span>
+
+    <div class="title-main">Выходные от президента<br>школьного совета</div>
+
+    <div class="title-divider">
+      <div class="title-divider-dot"></div>
+      <div class="title-divider-dot"></div>
+      <div class="title-divider-dot"></div>
+    </div>
+
+    <div class="title-sub">Одайба · Весна · Вечер</div>
+
+    <svg class="illus" viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- Горизонтальная линия — горизонт -->
+      <line x1="0" y1="80" x2="600" y2="80" stroke="#d4c9bc" stroke-width="0.5" stroke-dasharray="4 6"/>
+      <!-- Колесо обозрения -->
+      <circle cx="300" cy="48" r="38" fill="none" stroke="#c4b8a8" stroke-width="0.8"/>
+      <line x1="300" y1="10" x2="300" y2="86" stroke="#ddd5c5" stroke-width="0.5"/>
+      <line x1="262" y1="48" x2="338" y2="48" stroke="#ddd5c5" stroke-width="0.5"/>
+      <line x1="273" y1="21" x2="327" y2="75" stroke="#ddd5c5" stroke-width="0.5"/>
+      <line x1="273" y1="75" x2="327" y2="21" stroke="#ddd5c5" stroke-width="0.5"/>
+      <circle cx="300" cy="48" r="4" fill="none" stroke="#c4b8a8" stroke-width="0.8"/>
+      <!-- Кабинки -->
+      <rect x="292" y="4" width="16" height="10" rx="2" fill="#f5f0e8" stroke="#c4b8a8" stroke-width="0.7"/>
+      <rect x="333" y="22" width="16" height="10" rx="2" fill="#f5f0e8" stroke="#c4b8a8" stroke-width="0.7"/>
+      <rect x="333" y="68" width="16" height="10" rx="2" fill="#f5f0e8" stroke="#c4b8a8" stroke-width="0.7"/>
+      <rect x="251" y="42" width="16" height="10" rx="2" fill="#e8dfd0" stroke="#b4a898" stroke-width="0.8"/>
+      <!-- Опора -->
+      <line x1="292" y1="86" x2="275" y2="98" stroke="#c4b8a8" stroke-width="0.8"/>
+      <line x1="308" y1="86" x2="325" y2="98" stroke="#c4b8a8" stroke-width="0.8"/>
+      <!-- Текст слева и справа — декоративно -->
+      <text x="70" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#b4a898">Токио</text>
+      <text x="530" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#b4a898">Одайба</text>
+    </svg>
+
+    <div class="title-place">
+      Хоси · Кацу · Амано · Эйка<br>
+      Кохаку · Руи
+    </div>
+
+    <span class="title-ornament" style="margin-top:2rem; margin-bottom:0;">✦ · · · ✦</span>
+  </div>
+
+  <!-- ══ ГЛАВА I ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>I</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава первая</span>
+      <div class="chapter-title">После экзаменов</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">Промежуточные экзамены сданы. На улице светит солнце, поют птицы, а с соседней улицы доносится музыка. Хоси с лёгким чувством облегчения выходит из школы и на мгновение замирает, наслаждаясь картиной, раскинувшейся перед ней.</p>
+
+    <div class="pullquote">«Как же хочется сегодня прогуляться… Может, позвать Кацу?»</div>
+
+    <p class="p p-indent">Она не успевает додумать мысль — в кармане начинает вибрировать телефон. Сообщение от Кацу: <em>«Если можешь, приходи в школьный совет».</em> Девушка удивляется такому порыву — обычно он не предлагает ей пересечься в школе. Что-то явно не так… или, наоборот, слишком так? Хоси не остаётся ничего другого как только пойти в назначенное Кацу место. Может, удастся уговорить его прогуляться, а может, он позвал её потому что нужна помощь? <em>Ладно. Приду и узнаю.</em></p>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p">Не успела Хоси дойти до кабинета школьного совета, как ей навстречу уже вышел Кацу.</p>
+
+    <p class="dialogue">— П-привет, Хоси… У тебя есть время сегодня? — парень смотрит глазами, полными надежды.</p>
+    <p class="dialogue">— Привет, да, я хотела тебе предложить — не хочешь ли прогуляться сегодня? Такая погода хорошая.</p>
+
+    <p class="p p-indent">Парень слегка краснеет, опускает взгляд и на одном дыхании произносит:</p>
+
+    <p class="dialogue">— Я… тоже хотел предложить тебе погулять. Ты пойдёшь со мной?</p>
+    <p class="dialogue">— Да, конечно! — Хоси улыбается. — Куда хочешь пойти?</p>
+    <p class="dialogue">— Сэйитиро-сенсей сказал, что мы идём куда-то… в качестве практики. Сказал, что это пригодится нам в будущем. И что идём мы с тобой… поэтому я… думаю, это что-то связано с Токийским университетом…</p>
+    <p class="dialogue">— О… — Хоси нахмурилась. — Не похоже на Амано-сана. Он ещё кого-то позвал?</p>
+    <p class="dialogue">— Он упоминал Ёсиду-сан…</p>
+
+    <p class="p p-indent">Хоси удивлённо приподнимает брови. Вряд ли Эйка собирается поступать в Токийский. Тогда всё это выглядит ещё страннее.</p>
+
+    <p class="dialogue">— Ну… тогда после практики погуляем? — предлагает она.</p>
+    <p class="dialogue">— Ну хорошо… погуляем тогда после практики.</p>
+    <p class="p p-indent">Кацу кивает.</p>
+    <p class="dialogue">— Да, пойдём, а то он не любит когда опаздывают.</p>
+
+    <p class="p p-indent">В кабинете школьного совета пахнет чернилами и чистящими средствами. Говорят, Амано-сан может несколько раз за день протереть пыль в кабинете, но так это или нет, точно сказать никто не может.</p>
+
+    <p class="p p-indent">Зайдя внутрь, Хоси сразу замечает Эйку-тян, которая о чём-то разговаривает с Амано-саном. Девушка замечает, что президент школьного совета расслаблен. Кажется, он даже слегка улыбается — Хоси никогда не видела президента таким.</p>
+
+    <p class="dialogue">— Добрый вечер, Сэйитиро-сан. — она кланяется.</p>
+
+    <p class="p p-indent">Он не сразу замечает вошедших, и на его лице мелькает едва уловимое удивление, но миг — и его лицо снова становится непроницаемым.</p>
+
+    <p class="dialogue">— Добрый вечер, Накахара-тян. Раз все собрались — нет смысла ждать. Мы отправляемся в Одайба.</p>
+
+    <p class="p p-indent">Кацу и Хоси выражают искреннее удивление — когда им говорили про практику, они ждали всего что угодно, но не парк аттракционов.</p>
+
+    <p class="dialogue">— Можно задать вопрос, Амано-сан? — осторожно спрашивает Хоси.</p>
+    <p class="dialogue">— Нет, — коротко отвечает он. — Время поджимает.</p>
+
+    <p class="p p-indent">Хоси бросает непонимающий взгляд в сторону Кацу, но тот лишь пожимает плечами, давая понять, что он тоже без понятия о чём идёт речь.</p>
+
+    <div class="page-number">— 1 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА II ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>II</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава вторая</span>
+      <div class="chapter-title">Практика — это отдых</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">В Одайбе, как всегда, шумно и многолюдно. Гул голосов, смех, музыка — всё сливается в живой поток. Люди разных возрастов проходят мимо их небольшой компании.</p>
+
+    <p class="dialogue">— Так и что за практика, о которой вы говорили, Амано-сан? — наконец спрашивает Эйка.</p>
+
+    <p class="p p-indent">Хоси облегчённо выдыхает. Она сама не решалась задать этот вопрос ещё раз.</p>
+
+    <p class="dialogue">— Практика — отдых от бесконечной работы. И тебе, Эйка, и вам, Накахара-сан, стоит иногда отдыхать. Да и… впрочем, не важно. Сегодня мы отдыхаем.</p>
+    <p class="dialogue">— А… я? Я не то чтобы… — начинает Кацу, но президент школьного совета обрывает его, не дав договорить.</p>
+    <p class="dialogue">— Ещё скажи, что ты не хотел пойти. — усмехается Сэйитиро.</p>
+
+    <p class="p p-indent">Кацу моментально краснеет и опускает взгляд. Хоси не ожидала такого жеста от Амано-сана, но это даже хорошо — можно сказать, им официально разрешили отдохнуть.</p>
+
+    <p class="dialogue">— Куда бы хотели отправиться в первую очередь? — спрашивает Хоси, смотря на свою новую компанию.</p>
+    <p class="dialogue">— Я давно хотела прокатиться на колесе обозрения. — говорит Эйка, бросив быстрый взгляд на Сэйитиро.</p>
+    <p class="dialogue">— Значит, пойдём туда. — сразу решает он.</p>
+
+    <p class="p p-indent">Кацу лишь кивает, всё ещё не решаясь поднять взгляд на Хоси, будто боится выдать свои мысли одним неловким движением. Так, вчетвером, они направляются к колесу обозрения, медленно растворяясь в потоке людей и шума парка.</p>
+
+    <p class="p p-indent">Эйка первой нарушает тишину и заводит разговор с Хоси — то ли пытаясь сгладить неловкость, которая витает в воздухе, то ли потому, что ей действительно хочется поговорить со своей одноклассницей и узнать её чуть лучше.</p>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p">В какой-то момент девушки сами не заметили, как вырвались вперёд. Лишь спустя несколько шагов, одновременно спохватившись, они обернулись назад — парней рядом не оказалось.</p>
+
+    <p class="p p-indent">Кацу и Сэйитиро шли в паре шагов позади, о чём-то тихо переговариваясь. Со стороны их разговор больше напоминал наставление учителя ученику: Кацу шёл с выражением внимательного, сосредоточенного слушателя, словно стараясь не упустить ни единого слова, тогда как Амано говорил своим привычным, спокойным, но поучающим тоном.</p>
+
+    <p class="p p-indent">Парни не заметили, как девушки остановились и ждут их, и потому буквально врезались в них на полном ходу. Девушки тоже не ожидали такого. Всё произошло слишком быстро: Кацу и Хоси рефлекторно вцепились друг в друга, пытаясь удержаться на ногах, а Сэйитиро в последний момент подхватил Эйку за талию, не давая ей упасть.</p>
+
+    <p class="p p-indent">На мгновение всё замерло.</p>
+
+    <p class="p p-indent">Кацу и Хоси одновременно вспыхивают румянцем до самых ушей и поспешно отшатываются друг от друга. Их движения резкие, неловкие, почти панические. Как будто они оба внезапно осознали, насколько близко оказались.</p>
+
+    <p class="p p-indent">Ёсида и Амано, несмотря на явное смущение, ведут себя сдержаннее. Они медленно, почти с неохотой, отпускают друг друга и делают шаг назад, стараясь сохранить внешнее спокойствие и привычную собранность, пусть даже на мгновение нарушенную произошедшим.</p>
+
+    <p class="dialogue">— Спасибо… Амано-сан… что поймал…</p>
+    <p class="dialogue">— Кхм, извини, что налетел, Эйка-тян.</p>
+    <p class="dialogue">— П-прости, Хоси-тян… я-я…</p>
+    <p class="dialogue">— Всё в порядке, — тихо отвечает она. — Я нормально.</p>
+
+    <p class="p p-indent">Теперь очередь Хоси спасать ситуацию. Несмотря на колоссальное смущение, она понимает: лучше хоть как-то отвлечься, чем продолжать идти в давящей, неловкой тишине. Она спешно подхватывает разговор, цепляясь за первую пришедшую в голову тему, стараясь звучать как можно естественнее.</p>
+
+    <div class="pullquote">Но, несмотря на возобновившийся разговор, Хоси не может отделаться от навязчивого ощущения — она всё ещё чувствует тепло Кацу. Его прикосновение словно не исчезло до конца, задержалось где-то на кончиках пальцев и в груди.</div>
+
+    <p class="p p-indent">От этих мыслей она снова заливается краской и украдкой бросает взгляд на Кацу, надеясь понять, что чувствует он. Но в тот же момент сталкивается с его взглядом, направленным прямо на неё. Хоси поспешно отворачивается, будто её поймали на чём-то слишком личном.</p>
+
+    <p class="p p-indent">Эйка замечает эти переглядки и догадывается, что это значит. Она и сама всё ещё прокручивает в голове произошедшее. Амано-сан повёл себя так уверенно и галантно.</p>
+
+    <div class="pullquote" style="font-style:italic; color: var(--ink-faint);">«Интересно, как бы он смотрелся, сидя за синтезатором, или хотя бы… Нет, сейчас надо сосредоточиться на прогулке, на отдыхе».</div>
+
+    <div class="page-number">— 2 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА III ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>III</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава третья</span>
+      <div class="chapter-title">Колесо обозрения</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">В кабинке колеса обозрения достаточно тесно, чтобы сесть на приличном расстоянии друг от друга. Но даже так Кацу умудряется вжаться в стенку, будто пытается занять как можно меньше места и не коснуться Хоси.</p>
+
+    <p class="p p-indent">Амано метнул на него строгий взгляд — и Кацу, словно по команде, неловко придвинулся ближе к Хоси. Теперь они сидят так близко, что их колени соприкасаются. Кацу тут же краснеет и опускает взгляд в пол, а за ним и Хоси.</p>
+
+    <p class="p p-indent">Сэйитиро же и Эйка как будто и не замечают возможности немного отсесть друг от друга. В отличие от парочки напротив, они сидят ещё ближе. И ни один из них не выражает никаких эмоций по этому поводу. Или пытается не выражать.</p>
+
+    <p class="p p-indent">Эйка продолжает разговор с Хоси, поддерживая лёгкую, непринуждённую беседу. Во время разговора Хоси замечает, как Амано-сан смотрит на Эйку. Это что-то новое в его взгляде, то, что она никогда не видела в нём. Всегда хмурый и строгий Сэйитиро сейчас спокоен и слушает Эйку так внимательно, как будто от этого зависит что-то по-настоящему важное. Поглощая каждое слово и движение девушки, сидящей рядом с ним.</p>
+
+    <p class="p p-indent">Хоси слегка улыбается своему открытию. Девушке хочется посмотреть на Кацу, понять, что он сейчас чувствует, чувствует ли тоже, что и она. Но у неё не хватает смелости на это.</p>
+
+    <p class="dialogue">— Ты не боишься высоты? — неожиданно спрашивает Кацу у Хоси.</p>
+
+    <p class="p p-indent">Девушка вздрагивает, словно её поймали на чём-то.</p>
+
+    <p class="dialogue">— Вроде бы нет… но… вместе не так страшно, правда?</p>
+
+    <p class="p p-indent">Конечно же, она хочет сказать: <em>«С тобой не страшно»</em>, но язык не поворачивается от стеснения.</p>
+
+    <p class="dialogue">— Да… ты права, Хоси-тян.</p>
+
+    <p class="p p-indent">У них с Кацу завязывается разговор. Будто подхватив то же настроение, Амано не заставляет себя ждать — и вот они уже с Эйкой тихо посмеиваются о чём-то своём.</p>
+
+    <p class="p p-indent">На высоте колеса обозрения открывается прекрасный вид на город. Особенно в лучах вечернего неба всё выглядит особенно завораживающе. Девушки невольно задерживают взгляд на простирающемся внизу пейзаже.</p>
+
+    <p class="dialogue">— Красиво… — бормочет Кацу, следуя за взглядом Хоси.</p>
+
+    <p class="p p-indent">Непонятно, к чему или к кому это было отнесено.</p>
+
+    <p class="dialogue">— Да… — вторят девушки в унисон и так же дружно начинают хихикать.</p>
+
+    <p class="p p-indent">Кацу и Сэйитиро лишь улыбаются, глядя на смеющихся девушек. Неловкость будто исчезла без следа, и сейчас все особенно остро чувствуют, как им стало легко и спокойно.</p>
+
+    <p class="dialogue">— Я бы хотела обратиться в птицу и летать свободной в небе, глядя на эту красоту. — промолвила Эйка, уже с грустью глядя в окно.</p>
+    <p class="dialogue">— Скоро всё закончится и станет легче. — Амано тянет руку, чтобы накрыть ладонь Эйки, но, спохватившись, убирает её, будто ничего и не было.</p>
+
+    <p class="p p-indent">Эйка переводит взгляд на Амано.</p>
+
+    <p class="dialogue">— Да, осталось совсем немного… — она грустно улыбается.</p>
+
+    <p class="p p-indent">Хоси понимает чувство девушки — она тоже устала, хочется свободы. Взгляд Хоси грустнеет. Кацу замечает это.</p>
+
+    <p class="dialogue">— Амано-сан прав, скоро всё закончится.</p>
+
+    <p class="p p-indent">Хоси приятно слышать поддержку от друга, и это, пожалуй, лучшее, что она могла услышать: простую, искреннюю веру в то, что она справится.</p>
+
+    <!-- SVG иллюстрация — вид сверху -->
+    <svg class="illus" viewBox="0 0 600 80" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="55" x2="600" y2="55" stroke="#e8e0d4" stroke-width="0.5" stroke-dasharray="3 7"/>
+      <!-- силуэты зданий -->
+      <rect x="30" y="30" width="18" height="25" fill="#e8e0d4"/>
+      <rect x="55" y="20" width="14" height="35" fill="#ddd5c5"/>
+      <rect x="76" y="38" width="22" height="17" fill="#e8e0d4"/>
+      <rect x="105" y="15" width="10" height="40" fill="#ddd5c5"/>
+      <rect x="122" y="28" width="18" height="27" fill="#e4dbd0"/>
+      <!-- мост -->
+      <path d="M200 55 Q300 30 400 55" fill="none" stroke="#c4b8a8" stroke-width="1.2"/>
+      <line x1="200" y1="55" x2="200" y2="70" stroke="#c4b8a8" stroke-width="0.8"/>
+      <line x1="400" y1="55" x2="400" y2="70" stroke="#c4b8a8" stroke-width="0.8"/>
+      <!-- токийская башня намёком -->
+      <polygon points="490,5 498,55 482,55" fill="none" stroke="#d4c9bc" stroke-width="0.7"/>
+      <line x1="490" y1="5" x2="490" y2="55" stroke="#d4c9bc" stroke-width="0.3" stroke-dasharray="2 3"/>
+      <!-- вода -->
+      <path d="M0 65 Q150 60 300 65 Q450 70 600 65" fill="none" stroke="#d4c9bc" stroke-width="0.5"/>
+      <path d="M0 70 Q150 67 300 70 Q450 73 600 70" fill="none" stroke="#e0d8cc" stroke-width="0.4"/>
+    </svg>
+
+    <div class="page-number">— 3 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА IV ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>IV</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава четвёртая</span>
+      <div class="chapter-title">Гачапон и компания</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">Заканчивая поездку на колесе обозрения, компания направилась вглубь Одайба. Проходя по улочкам с лавочками, различными заведениями и магазинчиками, в какой-то момент компания слышит знакомые голоса, а если точнее — один… громкий…</p>
+
+    <p class="dialogue">— Почему он не светится?</p>
+    <p class="dialogue">— Он светится…</p>
+    <p class="dialogue">— ОН НЕ РАБОТАЕТ!</p>
+    <p class="dialogue">— Ты его сломала…</p>
+    <p class="dialogue">— НЕТ, ОН ИЗНАЧАЛЬНО НЕ РАБОТАЛ!</p>
+    <p class="dialogue">— Кохаку…</p>
+
+    <p class="p p-indent">Выйдя на звук, компания натыкается на Кохаку и Шоджи, стоящих около автомата с игрушками. Кохаку явно чем-то недовольна, а у Шоджи на лице читается усталость, перемешанная с безысходностью.</p>
+
+    <p class="dialogue">— Вот кто точно отдыхает больше, чем учится. — произносит Амано, обращая внимание парочки.</p>
+
+    <p class="p p-indent">Оба резко поворачивают голову в сторону компании, и на их лицах сменяется сразу несколько эмоций: от удивления до страха.</p>
+
+    <p class="dialogue">— Не буду я делать вам выговор, мы же не в школе. — успокаивает их президент школьного совета.</p>
+
+    <p class="p p-indent">Шоджи и Кохаку тут же заметно расслабляются и выдыхают.</p>
+
+    <p class="dialogue">— Какие люди, а как же ваша бесконечная учёба и репетиции? Или снизошли до обычных людей? — тут же обращается Кохаку к Хоси и Эйке, прищурившись.</p>
+    <p class="dialogue">— Может, не стоит… — пытается успокоить Кохаку её друг.</p>
+    <p class="dialogue">— А что? Он сам сказал, что мы не в школе.</p>
+    <p class="dialogue">— Но знать границы нужно вне зависимости от места нахождения. — поднимает голос Сэйитиро. — Они заслужили отдых, я вытащил их на прогулку.</p>
+    <p class="dialogue">— Пф… тоже мне… — Кохаку складывает руки на груди и отворачивается.</p>
+
+    <p class="p p-indent">Шоджи подходит к ней ближе и что-то говорит.</p>
+
+    <p class="dialogue">— Может, позовём их с собой? — обращается Эйка ко всем.</p>
+
+    <p class="p p-indent">Все явно удивлены такому порыву от Ёсиды. Даже Хоси ловит себя на мысли, что не чувствует внутри никакого сопротивления — несмотря на репутацию Котоямы, та не кажется такой уж плохой… скорее громкой и немного резкой.</p>
+
+    <p class="dialogue">— Я не против. — соглашается Накахара.</p>
+    <p class="dialogue">— Я тоже. — тут же отвечает Кацу.</p>
+    <p class="dialogue">— Ну, раз все за… — бормочет Амано, слегка вздыхая. — Котояма! Руи! Не присоединитесь к нам?</p>
+
+    <p class="p p-indent">Парочка в замешательстве сначала смотрит на них, потом переглядывается друг с другом. Шоджи пожимает плечами, Кохаку закатывает глаза.</p>
+
+    <p class="dialogue">— Ладно… Куда вы хоть идёте? — сдавшись, спрашивает Кохаку.</p>
+    <p class="dialogue">— Да куда захотим, у нас нет какой-то цели… — отвечает Эйка.</p>
+    <p class="dialogue">— Отлично, тогда я знаю куда вас поведу. — довольно улыбается Котояма.</p>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p">Они доходят до ещё одного автомата с гачапонами. У Кохаку загораются глаза.</p>
+
+    <p class="dialogue">— Серьёзно? Мы же только что были у такого. — возражает Шоджи.</p>
+    <p class="dialogue">— И что? Я слышала, в этом есть редкие поны.</p>
+    <p class="dialogue">— О! Ты же давно хотела сыграть в такие автоматы, Хоси-тян. — оживляется Кацу.</p>
+    <p class="dialogue">— И правда! Надеюсь, выпадет что-то интересное.</p>
+    <p class="dialogue">— Ни разу не играла, но выглядит интересно… — с любопытством добавляет Эйка, рассматривая прозрачные капсулы.</p>
+
+    <p class="p p-indent">Шоджи в шоке уставился на них, а Кохаку довольно ухмыляется, словно подтверждая свою маленькую триумфальную победу над другом.</p>
+
+    <p class="dialogue">— И ты туда же? — обращается он к Амано.</p>
+
+    <p class="p p-indent">Президент на мгновение теряется. Он ловит себя на мысли, что, возможно, ему и правда хотелось бы попробовать… но если в школе поползут слухи — это будет катастрофа. Он прокашливается.</p>
+
+    <p class="dialogue">— Если они хотят, то пусть. — старается придать своему голосу безразличие президент.</p>
+
+    <p class="p p-indent">Эйка, слыша это, улыбается себе под нос.</p>
+
+    <p class="p p-indent">Звучит характерный скрип ручки автомата, звонкое постукивание капсул о лоток, хихиканье и радостные возгласы. Кто-то радуется удаче, кто-то недовольно ворчит, а Кохаку уже требует «ещё один раз, последний, честно».</p>
+
+    <p class="p p-indent">Постепенно шум и смех смешиваются с вечерним гулом Одайбы. Огни вывесок отражаются в стекле автоматов, а прохладный ветер с набережной приносит запах моря.</p>
+
+    <p class="p p-indent">В какой-то момент они перемещаются к набережной. Там становится тише. Вода лениво переливается огнями города, и разговоры постепенно становятся спокойнее, словно день сам подталкивает их к завершению.</p>
+
+    <p class="p p-indent">Они идут рядом, иногда сталкиваясь плечами, иногда замедляя шаг, чтобы не отстать друг от друга. Даже Кохаку уже не спорит — лишь время от времени вставляет язвительные комментарии, но без типичной для неё резкости.</p>
+
+    <div class="page-number">— 4 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА V ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>V</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава пятая</span>
+      <div class="chapter-title">Пора домой</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">Вечер подходил к концу. Обойдя Одайбу, автоматы и набережную, общаясь и смеясь, компания постепенно начинает понимать, что пора расходиться по домам.</p>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p">Пока они шли к станции метро, подул холодный ветер — несмотря на тёплый сезон. Он пробирался под одежду, заставляя невольно поёжиться даже тех, кто до этого не обращал внимания на прохладу.</p>
+
+    <p class="dialogue">— Ты замёрзла? — обратился Шоджи к Кохаку, заметив, как она поёжилась.</p>
+    <p class="dialogue">— Нет.</p>
+    <p class="dialogue">— Уверена?</p>
+    <p class="dialogue">— Да.</p>
+
+    <p class="p p-indent">Шоджи тяжело вздыхает, явно не веря ни единому слову. Слышно шелест кожи — и вот на плечах девушки оказывается куртка с надписью «HONDA».</p>
+
+    <p class="dialogue">— Что ты?.. Не надо! — она пытается снять куртку друга, но тот перехватывает её руку и ещё сильнее закутывает девушку в неё.</p>
+
+    <p class="p p-indent">Кохаку как будто и не пыталась сопротивляться, но всё равно насупилась, как будто ей это совсем не нравится. Шоджи ухмыляется — то ли прочитав притворство девушки, то ли чему-то своему.</p>
+
+    <p class="dialogue">— Что ты улыбаешься? — бурчит Котояма.</p>
+    <p class="dialogue">— А что, нельзя? — снисходительно спрашивает Шоджи.</p>
+    <p class="dialogue">— Дурак…</p>
+
+    <p class="p p-indent">Все переглядываются между собой и улыбаются, не говоря ни слова. В этой сцене есть что-то домашнее и уютное.</p>
+
+    <p class="p p-indent">Эйка бросает быстрый взгляд на Амано, будто проверяя его реакцию. Тот, однако, делает вид, что ничего не заметил, хотя на мгновение его взгляд задерживается чуть дольше, чем нужно.</p>
+
+    <p class="p p-indent">Хоси немного краснеет — они вообще не стесняются и открыто общаются друг с другом. Непривычно.</p>
+
+    <div class="section-break">· · ·</div>
+
+    <p class="p">Дорога до станции оказывается короче, чем хотелось бы. Свет вывесок постепенно сменяется более холодным, ровным освещением улиц возле входа в метро. Людей становится больше, шум от города становится громче, и этот маленький мир, в котором они были все вместе, начинает понемногу растворяться в общем потоке.</p>
+
+    <p class="p p-indent">Они останавливаются у входа, чуть замедлив шаг, будто никто не хочет быть первым, кто скажет, что пора расходиться.</p>
+
+    <p class="dialogue">— Ну… — тянет Кацу, неловко почесав затылок. — Значит, на этом всё?</p>
+    <p class="dialogue">— Похоже на то, — тихо отвечает Хоси, но в её голосе слышится лёгкое сожаление.</p>
+
+    <p class="p p-indent">Кохаку и Шоджи уходят в одном направлении. Кохаку, всё ещё в чужой куртке, что-то бурчит, а Шоджи лишь изредка отвечает, но не забирает её обратно.</p>
+
+    <p class="p p-indent">Кацу и Хоси по привычке направляются к одной линии, их шаги невольно синхронизируются, будто это уже давно стало чем-то привычным.</p>
+
+    <p class="p p-indent">Амано же, после короткой паузы, всё-таки делает шаг в сторону Эйки.</p>
+
+    <p class="dialogue">— Я провожу тебя, — произносит он, стараясь, чтобы это звучало как нечто само собой разумеющееся.</p>
+
+    <p class="p p-indent">Эйка на секунду удивляется, но затем мягко улыбается.</p>
+
+    <p class="dialogue">— Хорошо.</p>
+
+    <div class="pullquote">И когда они окончательно расходятся, каждый в свою сторону, в воздухе ещё какое-то время остаётся ощущение этого вечера — такое лёгкое, тёплое, словно эхо смеха, которое не спешит исчезать.</div>
+
+    <div class="page-number">— 5 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА VI — Кацу и Хоси ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>VI</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава шестая</span>
+      <div class="chapter-title">Тепло на кончиках пальцев</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">Добравшись до района Мэгуро, Кацу и Хоси идут, погружённые каждый в свои мысли. Тишину нарушает лишь шелест листьев на деревьях да редкий шум проезжающих где-то вдалеке машин.</p>
+
+    <p class="p p-indent">Хоси ловит себя на мысли, что ей комфортно даже молчать с Кацу. Ей действительно понравился этот вечер. Впервые за долгое время она смогла отдохнуть, хоть на один день, хоть ненадолго… просто побыть собой рядом с другом.</p>
+
+    <p class="dialogue">— Хоси-тян, я тут подумал…</p>
+    <p class="dialogue">— М?</p>
+    <p class="dialogue">— Не переживай насчёт экзаменов… Ты справишься, ты всегда справлялась, и… я верю в тебя.</p>
+
+    <p class="p p-indent">Он берёт её за руку — слишком резко, неумело, испуганно, будто сам не верит, что делает, но уже не отпускает.</p>
+
+    <p class="p p-indent">Хоси резко останавливается от неожиданности. Она сначала смотрит на их соединённые руки, будто не до конца веря в происходящее, а потом поднимает взгляд на Кацу. Тот упрямо не смотрит на неё, его плечи слегка напряжены, а пальцы чуть дрожат.</p>
+
+    <p class="dialogue">— Спасибо, Кацу. — она сжимает его руку, давая понять, что не отпустит. — Мне приятно, что ты в меня веришь…</p>
+
+    <p class="p p-indent">Кацу замирает на мгновение, словно только сейчас осознаёт, что она не отдёрнула руку. Его пальцы чуть увереннее переплетаются с её, хотя в движении всё ещё чувствуется неуверенность.</p>
+
+    <div class="pullquote">Оба смущённые откровением и близостью, они продолжают путь, снова ничего не говоря, но и не отпуская руки друг друга.</div>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p" style="font-style: italic; color: var(--ink-light);">Шоджи и Кохаку сидят на лавке — странно притихшие.</p>
+
+    <p class="dialogue">— Сегодня прохладно. — будто невпопад говорит Шоджи, глядя куда-то вперёд.</p>
+    <p class="dialogue">— Угу.</p>
+    <p class="dialogue">— Значит, всё-таки замёрзла? — ухмыляется он, повернув к ней голову.</p>
+
+    <p class="p p-indent">Кохаку смотрит на него прищуренным взглядом.</p>
+
+    <p class="dialogue">— Нет.</p>
+    <p class="dialogue">— Ты же согласилась, что прохладно.</p>
+    <p class="dialogue">— Ничего я не соглашалась!</p>
+    <p class="dialogue">— Тогда я заберу у тебя куртку?</p>
+
+    <p class="p p-indent">Повисает молчание. Кохаку, помедлив, с явной неохотой начинает стягивать с себя куртку.</p>
+
+    <p class="dialogue">— Да оставь… — Шоджи вздыхает и, положив руку на плечи девушки, притягивает её к себе.</p>
+
+    <p class="p p-indent">Кохаку на секунду замирает, но не отстраняется. Её плечо чуть касается его, и она, едва заметно, расслабляется.</p>
+
+    <p class="dialogue">— Дурак…</p>
+    <p class="dialogue">— Я знаю.</p>
+
+    <div class="page-number">— 6 —</div>
+  </div>
+
+  <!-- ══ ГЛАВА VII — Амано и Эйка ══ -->
+  <div class="page">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="running-header">
+      <span>Выходные от президента школьного совета</span>
+      <span>VII</span>
+    </div>
+
+    <div class="chapter-block">
+      <span class="chapter-label">Глава седьмая</span>
+      <div class="chapter-title">Гачапон</div>
+      <div class="chapter-ornament"><div class="chapter-ornament-dot"></div></div>
+    </div>
+
+    <p class="p dropcap">Они почти добрались до дома Эйки. Странно, но она никогда не думала, что с Сэйитиро может быть так комфортно. Как будто он понимает её без слов. Каждое слово, движение и паузу.</p>
+
+    <p class="dialogue">— Амано-сан, не обязательно было меня провожать…</p>
+    <p class="dialogue">— Я сам захотел, не переживай… И да, давай без «сан». Хотя бы наедине.</p>
+
+    <p class="p p-indent">Она поднимает взгляд и видит, что он смотрит на неё с трепетом.</p>
+
+    <p class="dialogue">— Я… но… я попробую… — смущённо проговаривает она.</p>
+    <p class="dialogue">— Хорошо, и… — они останавливаются. — Давно хотел сказать: ты прекрасно играешь… Шопен…</p>
+
+    <p class="p p-indent">Он замечает, несмотря на сумерки, как Эйка заливается краской.</p>
+
+    <p class="dialogue">— Спасибо… Сэйитиро-сан, в смысле, Сэйитиро… — девушка путается от нахлынувшего смущения. Он мягко улыбается в ответ.</p>
+    <p class="dialogue">— У тебя вечно лезет эта прядка в глаза…</p>
+
+    <p class="p p-indent">Он осторожно, почти невесомо, как будто боясь причинить ей вред, поправляет выбившуюся прядь её волос.</p>
+
+    <p class="dialogue">— Это мило…</p>
+
+    <p class="p p-indent">Эйка замирает, будто вкопанная. Она даже забыла как дышать, не шелохнуться, лишь бы не спугнуть этот момент.</p>
+
+    <p class="p p-indent">Их взгляды пересекаются:</p>
+
+    <p class="dialogue">— Я… — произносят они одновременно и тут же отводят взгляды от смущения.</p>
+
+    <p class="p p-indent">На секунду между ними повисает тишина — не неловкая, а тёплая, наполненная чем-то несказанным.</p>
+
+    <p class="dialogue">— Давай всё-таки доведу тебя до дома, а то время уже позднее. — пытается перевести разговор Амано.</p>
+
+    <p class="p p-indent">Эйка лишь кивает, и они продолжают путь.</p>
+
+    <p class="p p-indent">Дойдя до дома, Эйка чувствует странное щемящее ощущение — ей совсем не хочется, чтобы этот момент заканчивался. Она уже собирается попрощаться, как вдруг нащупывает что-то в кармане.</p>
+
+    <p class="dialogue">— Я чуть не забыла, это тебе. — она протягивает ему гачапон с всё ещё не вскрытой капсулой.</p>
+
+    <p class="p p-indent">Амано округляет глаза и растерянно переводит взгляд с игрушки на Эйку.</p>
+
+    <p class="dialogue">— Я заметила, что ты хотел, но не стал… поэтому, вот… — она ещё сильнее протягивает ему игрушку.</p>
+
+    <p class="p p-indent">Сэйитиро тихо смеётся. От его низкого смеха у девушки пробегают мурашки по всему телу. Он берёт капсулу, и их пальцы на мгновение соприкасаются. Будто специально, Амано не сразу отдёргивает руку, задерживая это короткое касание чуть дольше обычного.</p>
+
+    <p class="dialogue">— Спасибо… я даже не знаю, что сказать, Эйка. — он смущённо улыбается девушке.</p>
+    <p class="dialogue">— Спокойной ночи, Сэйитиро…</p>
+    <p class="dialogue">— Спокойной ночи, Эйка.</p>
+
+    <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p class="p">Они расходятся. Эйка чувствует, будто у неё за спиной появились крылья. Сердце бьётся быстрее обычного, шаг становится лёгким, почти невесомым. Она вбегает в дом — окрылённая и свободная, как и мечтала раньше. Только теперь это чувство стало гораздо реальнее, чем когда-либо.</p>
+
+    <p class="p p-indent">Амано же, идя по улице, аккуратно подбрасывает гачапон в руке, ловит его и снова подбрасывает, погружённый в свои мысли. На секунду он останавливается и, смотря на капсулу у него в руке, оставляет на ней лёгкий поцелуй.</p>
+
+    <!-- финальная SVG — огни города -->
+    <svg class="illus" viewBox="0 0 600 60" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="40" x2="600" y2="40" stroke="#d4c9bc" stroke-width="0.5"/>
+      <!-- отражение огней в воде -->
+      <line x1="80" y1="40" x2="80" y2="55" stroke="#e0d8cc" stroke-width="1" stroke-linecap="round"/>
+      <line x1="140" y1="40" x2="140" y2="58" stroke="#d4c9bc" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="200" y1="40" x2="200" y2="50" stroke="#e0d8cc" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="260" y1="40" x2="260" y2="56" stroke="#d4c9bc" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="300" y1="40" x2="300" y2="58" stroke="#ccc4b4" stroke-width="1" stroke-linecap="round"/>
+      <line x1="360" y1="40" x2="360" y2="52" stroke="#e0d8cc" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="420" y1="40" x2="420" y2="55" stroke="#d4c9bc" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="480" y1="40" x2="480" y2="58" stroke="#e0d8cc" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="540" y1="40" x2="540" y2="50" stroke="#d4c9bc" stroke-width="1" stroke-linecap="round"/>
+      <!-- силуэты зданий -->
+      <rect x="60" y="20" width="12" height="20" fill="#e8e0d4"/>
+      <rect x="78" y="10" width="8" height="30" fill="#ddd5c5"/>
+      <rect x="130" y="15" width="14" height="25" fill="#e4dbd0"/>
+      <rect x="190" y="22" width="10" height="18" fill="#e8e0d4"/>
+      <rect x="250" y="8" width="10" height="32" fill="#ddd5c5"/>
+      <rect x="290" y="18" width="16" height="22" fill="#e4dbd0"/>
+      <rect x="350" y="12" width="12" height="28" fill="#e8e0d4"/>
+      <rect x="410" y="20" width="14" height="20" fill="#ddd5c5"/>
+      <rect x="470" y="14" width="8" height="26" fill="#e4dbd0"/>
+      <rect x="530" y="22" width="12" height="18" fill="#e8e0d4"/>
+      <!-- декоративная надпись -->
+      <text x="300" y="8" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#c4b8a8" letter-spacing="3">вечер в Одайба</text>
+    </svg>
+
+    <div class="page-number">— 7 —</div>
+  </div>
+
+  <!-- ══ КОЛОФОН ══ -->
+  <div class="colophon">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+
+    <span class="colophon-ornament">✦ · · · ✦</span>
+
+    <div class="colophon-text">
+      И когда они окончательно расходятся,<br>
+      каждый в свою сторону,<br>
+      в воздухе ещё какое-то время остаётся<br>
+      ощущение этого вечера —<br>
+      такое лёгкое, тёплое,<br>
+      словно эхо смеха,<br>
+      которое не спешит исчезать.
+    </div>
+
+    <span class="colophon-ornament" style="margin-top: 2rem;">✦ · · · ✦</span>
+
+    <div style="margin-top: 1.5rem; font-size: 11px; color: var(--ink-faint); letter-spacing: 3px; text-transform: uppercase; font-family: 'EB Garamond', serif;">
+      Конец
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
